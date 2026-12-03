@@ -1,6 +1,6 @@
 # DatePicker
 
-A flexible and accessible date picker component built with React, combining a button trigger with a calendar popover for date selection.
+A flexible and accessible date picker component built with React, combining a text input with a calendar popover. Dates can be typed (`MM/DD/YYYY`, or `DD/MM/YYYY` in `ptBR`) or picked, with month and year views.
 
 ## Features
 
@@ -130,11 +130,12 @@ function EventForm() {
 |------|------|---------|-------------|
 | `date` | `Date \| undefined` | `undefined` | The selected date |
 | `onDateChange` | `(date: Date \| undefined) => void` | `undefined` | Callback when date changes |
-| `placeholder` | `string` | `'Pick a date'` | Placeholder text when no date is selected |
+| `placeholder` | `string` | `'MM/DD/YYYY'` / `'DD/MM/AAAA'` | Input placeholder |
 | `disabled` | `boolean` | `false` | Whether the date picker is disabled |
-| `className` | `string` | `undefined` | Additional CSS classes for the button |
+| `className` | `string` | `undefined` | Additional CSS classes for the wrapper |
 | `language` | `'enUS' \| 'ptBR'` | `'enUS'` | Language for date formatting |
-| `buttonVariant` | `'default' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'secondary'` | `'outline'` | Button style variant |
+| `buttonVariant` | `'default' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'secondary'` | `'outline'` | Calendar button style variant |
+| `id`, `name`, `aria-label` | `string` | `undefined` | Forwarded to the input |
 
 ## Accessibility
 
@@ -147,10 +148,10 @@ The DatePicker component follows WAI-ARIA best practices:
 
 ### Keyboard Shortcuts
 
-- `Tab`: Navigate to the date picker button
-- `Enter` or `Space`: Open/close the calendar popover
-- `Escape`: Close the popover (when open)
-- Arrow keys: Navigate within the calendar
+- `Tab`: Move between the input, the calendar button and the calendar
+- `Enter`: Confirm the typed date
+- `Arrow Down`: Open the calendar from the input
+- `Escape`: Close the popover
 
 ## Styling
 
@@ -172,7 +173,8 @@ See the [Storybook documentation](https://buildgrid-ui.vercel.app/storybook) for
 
 - [Calendar](../calendar) - The underlying calendar component
 - [Popover](../popover) - The popover container
-- [Button](../button) - The trigger button
+- [Input](../input) - The text field
+- [Button](../button) - The calendar button
 
 ## License
 

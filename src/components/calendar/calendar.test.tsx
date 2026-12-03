@@ -131,6 +131,64 @@ describe('Calendar', () => {
 		})
 	})
 
+	describe('Month and Year Views', () => {
+		it('selects a month from the months view', async () => {
+			const user = userEvent.setup()
+			render(<Calendar />)
+
+			await user.click(screen.getByText('January 2024'))
+			await user.click(screen.getByRole('button', { name: 'August 2024' }))
+
+			expect(screen.getByText('August 2024')).toHaveFocus()
+		})
+
+		it('goes through years and months back to days', async () => {
+			const user = userEvent.setup()
+			const onChange = vi.fn()
+			render(<Calendar onChange={onChange} />)
+
+			await user.click(screen.getByText('January 2024'))
+			await user.click(screen.getByText('2024'))
+			expect(screen.getByText('2016 – 2027')).toBeInTheDocument()
+
+			await user.click(screen.getByLabelText('Previous Years'))
+			await user.click(screen.getByRole('button', { name: '2010' }))
+			await user.click(screen.getByRole('button', { name: 'May 2010' }))
+
+			expect(screen.getByText('May 2010')).toBeInTheDocument()
+			expect(onChange).not.toHaveBeenCalled()
+		})
+
+		it('steps one year at a time in the months view', async () => {
+			const user = userEvent.setup()
+			render(<Calendar />)
+
+			await user.click(screen.getByText('January 2024'))
+			await user.click(screen.getByLabelText('Next Year'))
+
+			expect(screen.getByText('2025')).toBeInTheDocument()
+		})
+
+		it('marks the selected month and year', async () => {
+			const user = userEvent.setup()
+			render(<Calendar selectedDate={new Date(2024, 2, 5)} />)
+
+			await user.click(screen.getByText('March 2024'))
+			expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('Mar')
+
+			await user.click(screen.getByText('2024'))
+			expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('2024')
+		})
+
+		it('follows a selectedDate changed from outside', () => {
+			const { rerender } = render(<Calendar selectedDate={new Date(2024, 0, 5)} />)
+
+			rerender(<Calendar selectedDate={new Date(1990, 6, 5)} />)
+
+			expect(screen.getByText('July 1990')).toBeInTheDocument()
+		})
+	})
+
 	describe('Date Selection', () => {
 		it('calls onChange when a date is clicked', async () => {
 			const handleChange = vi.fn()

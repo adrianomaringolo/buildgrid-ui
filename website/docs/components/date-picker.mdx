@@ -12,7 +12,7 @@ import { addDays, subDays } from 'date-fns';
 
 <StorybookLink path="components-datepicker--default" />
 
-The `DatePicker` component combines a button trigger with a calendar popover for intuitive date selection. It provides a clean, accessible interface for picking dates in forms and applications.
+The `DatePicker` component combines a text input with a calendar popover: users can type a date or pick it, jumping quickly between months and years. It provides a clean, accessible interface for picking dates in forms and applications.
 
 ## Basic Usage
 
@@ -455,11 +455,12 @@ function CustomWidthDatePicker() {
 |---|---|---|---|
 | `date` | `Date \| undefined` | `undefined` | The selected date. |
 | `onDateChange` | `(date: Date \| undefined) => void` | `undefined` | Callback fired when the date changes. |
-| `placeholder` | `string` | `"Pick a date"` | Placeholder text when no date is selected. |
+| `placeholder` | `string` | `"MM/DD/YYYY"` / `"DD/MM/AAAA"` | Placeholder of the input. |
 | `disabled` | `boolean` | `false` | Whether the date picker is disabled. |
-| `className` | `string` | `undefined` | Additional CSS classes for the button. |
-| `language` | `"enUS"` \| `"ptBR"` | `"enUS"` | Language for date formatting in the calendar. |
-| `buttonVariant` | `"default"` \| `"outline"` \| `"ghost"` \| `"link"` \| `"destructive"` \| `"secondary"` | `"outline"` | Button style variant. |
+| `className` | `string` | `undefined` | Additional CSS classes for the wrapper. |
+| `language` | `"enUS"` \| `"ptBR"` | `"enUS"` | Language of the calendar and of the typed format (`MM/DD/YYYY` or `DD/MM/YYYY`). |
+| `buttonVariant` | `"default"` \| `"outline"` \| `"ghost"` \| `"link"` \| `"destructive"` \| `"secondary"` | `"outline"` | Style variant of the calendar button. |
+| `id`, `name`, `aria-label` | `string` | `undefined` | Forwarded to the input. |
 
 ## Features
 
@@ -497,20 +498,26 @@ The DatePicker component is perfect for:
 
 1. **Clear labels** - Always provide a descriptive label for the date picker
 2. **Validation** - Validate selected dates (e.g., end date after start date)
-3. **Feedback** - Show selected date clearly in the button
+3. **Feedback** - Show the selected date clearly in the input
 4. **Accessibility** - Ensure keyboard navigation works properly
 5. **Mobile friendly** - Test on touch devices for usability
 6. **Error handling** - Handle invalid dates gracefully
 7. **Localization** - Use appropriate language for your users
 8. **Default values** - Consider pre-selecting sensible defaults
 
+## Typing and Navigation
+
+- Type the date as `MM/DD/YYYY` (`DD/MM/YYYY` in `ptBR`), with or without slashes
+- `onDateChange` fires once the date is complete; invalid text marks the input with `aria-invalid` and emits `undefined`
+- In the calendar, click the title to switch to the months view, and again for the years view
+
 ## Keyboard Navigation
 
-- **Tab** - Navigate to the date picker button
-- **Enter/Space** - Open the calendar popover
+- **Tab** - Move between the input, the calendar button and the calendar
+- **Enter** - Confirm the typed date
+- **Arrow Down** - Open the calendar from the input
 - **Escape** - Close the popover
-- **Arrow keys** - Navigate dates within the calendar (when open)
-- **Enter/Space** - Select the focused date (when calendar is open)
+- **Enter/Space** - Activate the focused calendar button
 
 ## Integration with Forms
 
@@ -552,7 +559,7 @@ function MyForm() {
 - [Calendar](./calendar) - The underlying calendar component
 - [Popover](./popover) - The popover container used by DatePicker
 - [Button](./button) - The trigger button component
-- [Input](./input) - Alternative for manual date entry
+- [Input](./input) - The text field used by DatePicker
 
 ## Tips
 

@@ -261,7 +261,12 @@
       "importPath": "@/components/date-picker",
       "exports": ["DatePicker", "DatePickerDemo"],
       "useClient": true,
+      "aria": "Text input (type MM/DD/YYYY, or DD/MM/YYYY in ptBR; aria-invalid on bad input) plus calendar button. Keyboard: Enter confirms, ArrowDown opens, Escape closes. Calendar title switches to month and year views.",
       "props": {
+        "id": "string (input)",
+        "name": "string (input)",
+        "placeholder": "string",
+        "disabled": "boolean",
         "language": ["enUS", "ptBR"],
         "buttonVariant": "string",
         "date": "Date | undefined",
