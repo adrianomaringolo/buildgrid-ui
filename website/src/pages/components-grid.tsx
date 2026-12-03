@@ -169,7 +169,7 @@ const components: ComponentItem[] = [
 	{
 		name: 'date-picker',
 		title: 'Date Picker',
-		description: 'Date and date range selection with calendar popover',
+		description: 'Type or pick a date, with month and year selection',
 		category: 'component',
 		path: '/docs/components/date-picker',
 		tags: ['form', 'date'],

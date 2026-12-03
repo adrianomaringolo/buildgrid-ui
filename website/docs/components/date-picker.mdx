@@ -45,6 +45,107 @@ function BasicDatePicker() {
   })()}
 </ComponentDocSection>
 
+## Typing a Date
+
+Type the date directly in the input. `onDateChange` fires as soon as the date is complete, and the text is normalized when the field loses focus or on Enter. Invalid input (such as `02/30/2024`) is marked with an error and emits `undefined`.
+
+<ComponentDocSection
+  code={`import { DatePicker } from "buildgrid-ui";
+import { useState } from "react";
+
+function TypedDatePicker() {
+  const [date, setDate] = useState();
+
+  return (
+    <div className="space-y-2">
+      <label htmlFor="due-date" className="text-sm font-medium block">
+        Due date
+      </label>
+      <DatePicker id="due-date" date={date} onDateChange={setDate} />
+      <p className="text-sm text-gray-600">
+        Selected: {date ? date.toDateString() : "none"}
+      </p>
+    </div>
+  );
+}`}
+>
+  {(() => {
+    const [date, setDate] = useState();
+
+    return (
+      <div className="space-y-2">
+        <label htmlFor="due-date" className="text-sm font-medium block">
+          Due date
+        </label>
+        <DatePicker id="due-date" date={date} onDateChange={setDate} />
+        <p className="text-sm text-gray-600">
+          Selected: {date ? date.toDateString() : "none"}
+        </p>
+      </div>
+    );
+  })()}
+</ComponentDocSection>
+
+## Month and Year Selection
+
+Open the calendar and click its title to choose a month; click the year to choose a year. This makes distant dates, such as birthdays, a few clicks away.
+
+<ComponentDocSection
+  code={`import { DatePicker } from "buildgrid-ui";
+import { useState } from "react";
+
+function BirthdayDatePicker() {
+  const [date, setDate] = useState(new Date(1990, 4, 15));
+
+  return (
+    <DatePicker aria-label="Birthday" date={date} onDateChange={setDate} />
+  );
+}`}
+>
+  {(() => {
+    const [date, setDate] = useState(new Date(1990, 4, 15));
+
+    return (
+      <DatePicker aria-label="Birthday" date={date} onDateChange={setDate} />
+    );
+  })()}
+</ComponentDocSection>
+
+## Portuguese (Brazil)
+
+With `language="ptBR"`, dates are typed as `DD/MM/YYYY` and the calendar is translated.
+
+<ComponentDocSection
+  code={`import { DatePicker } from "buildgrid-ui";
+import { useState } from "react";
+
+function PortugueseDatePicker() {
+  const [date, setDate] = useState();
+
+  return (
+    <DatePicker
+      language="ptBR"
+      aria-label="Data do evento"
+      date={date}
+      onDateChange={setDate}
+    />
+  );
+}`}
+>
+  {(() => {
+    const [date, setDate] = useState();
+
+    return (
+      <DatePicker
+        language="ptBR"
+        aria-label="Data do evento"
+        date={date}
+        onDateChange={setDate}
+      />
+    );
+  })()}
+</ComponentDocSection>
+
 ## With Pre-selected Date
 
 <ComponentDocSection
@@ -461,6 +562,16 @@ function CustomWidthDatePicker() {
 | `language` | `"enUS"` \| `"ptBR"` | `"enUS"` | Language of the calendar and of the typed format (`MM/DD/YYYY` or `DD/MM/YYYY`). |
 | `buttonVariant` | `"default"` \| `"outline"` \| `"ghost"` \| `"link"` \| `"destructive"` \| `"secondary"` | `"outline"` | Style variant of the calendar button. |
 | `id`, `name`, `aria-label` | `string` | `undefined` | Forwarded to the input. |
+
+## Migrating from 1.x
+
+Version 2.0.0 replaced the trigger button with a text input and a calendar button:
+
+- `className` now applies to the wrapper element
+- `buttonVariant` styles only the calendar button
+- The default placeholder is the date format (`MM/DD/YYYY` or `DD/MM/YYYY`)
+- The popover closes after a day is selected
+- Tests that located the picker by its button text should query the input instead
 
 ## Features
 
