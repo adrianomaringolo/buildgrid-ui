@@ -1,3 +1,18 @@
+# [2.0.0](https://github.com/adrianomaringolo/buildgrid-ui/compare/v1.22.23...v2.0.0) (2026-12-03)
+
+
+* feat(date-picker)!: allow typing dates and picking month and year ([5a31b5c](https://github.com/adrianomaringolo/buildgrid-ui/commit/5a31b5c6f9c8678ffa3d6af77db564ee1bbedddc))
+
+
+### BREAKING CHANGES
+
+* the DatePicker trigger button is now a text input with a
+calendar button. className applies to the wrapper, buttonVariant to the
+calendar button, the default placeholder is the date format, and the
+popover closes after a day is selected.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 ## [1.22.23](https://github.com/adrianomaringolo/buildgrid-ui/compare/v1.22.22...v1.22.23) (2026-06-10)
 
 
