@@ -29,13 +29,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
 	const toggleSidebar = () => {
 		if (!fixed) {
 			const newState = !isOpen
-			onToggle ? onToggle(newState) : setInternalOpen(newState)
+			if (onToggle) {
+				onToggle(newState)
+			} else {
+				setInternalOpen(newState)
+			}
 		}
 	}
 
 	const closeSidebar = () => {
 		if (!fixed) {
-			onToggle ? onToggle(false) : setInternalOpen(false)
+			if (onToggle) {
+				onToggle(false)
+			} else {
+				setInternalOpen(false)
+			}
 			toggleButtonRef.current?.focus()
 		}
 	}

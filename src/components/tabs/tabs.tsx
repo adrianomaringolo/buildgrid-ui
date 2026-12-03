@@ -66,10 +66,14 @@ const tabsTriggerVariants = cva(
 	},
 )
 
-export interface TabsListVariantProps
-	extends Omit<VariantProps<typeof tabsListVariants>, 'variant'> {}
-export interface TabsTriggerVariantProps
-	extends Omit<VariantProps<typeof tabsTriggerVariants>, 'variant'> {}
+export type TabsListVariantProps = Omit<
+	VariantProps<typeof tabsListVariants>,
+	'variant'
+>
+export type TabsTriggerVariantProps = Omit<
+	VariantProps<typeof tabsTriggerVariants>,
+	'variant'
+>
 export interface TabsVariantProps {
 	variant?: 'default' | 'outline'
 }
@@ -167,7 +171,8 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
 			const prevKey = isHorizontal ? 'ArrowLeft' : 'ArrowUp'
 			const nextKey = isHorizontal ? 'ArrowRight' : 'ArrowDown'
 
-			let newIndex = currentIndex
+			// Every branch below assigns or returns, so there is no initial value
+			let newIndex: number
 			if (e.key === prevKey) {
 				newIndex = loop
 					? (currentIndex - 1 + triggers.length) % triggers.length

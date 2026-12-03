@@ -1,6 +1,6 @@
 // organize-imports-ignore
 import React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { CurrencyInput } from './currency-input'
 import { DollarSign } from 'lucide-react'

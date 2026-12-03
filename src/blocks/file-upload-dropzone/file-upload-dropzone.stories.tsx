@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FileUploadDropzone, UploadedFile } from './file-upload-dropzone'
 
 const meta: Meta<typeof FileUploadDropzone> = {

@@ -1,6 +1,6 @@
 // organize-imports-ignore
-import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import React, { useRef, useState } from 'react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Alert } from './alert'
 
 const meta: Meta<typeof Alert> = {
@@ -183,13 +183,15 @@ function AlertDemo() {
 	})
 
 	const [newAlerts, setNewAlerts] = useState<string[]>([])
+	// A counter instead of Date.now(): reading the clock is impure
+	const nextAlertId = useRef(0)
 
 	const closeAlert = (variant: keyof typeof alerts) => {
 		setAlerts((prev) => ({ ...prev, [variant]: false }))
 	}
 
 	const addAlert = (variant: string) => {
-		const alertId = `${variant}-${Date.now()}`
+		const alertId = `${variant}-${nextAlertId.current++}`
 		setNewAlerts((prev) => [...prev, alertId])
 		setTimeout(() => removeAlert(alertId), 5000)
 	}

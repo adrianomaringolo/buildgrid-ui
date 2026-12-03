@@ -195,9 +195,11 @@ describe('Accordion', () => {
 
 			const triggers = screen.getAllByRole('button')
 
+			// Radix only emits aria-controls while open, since the content is
+			// unmounted when collapsed and aria-controls must reference a live node.
 			triggers.forEach((trigger) => {
-				expect(trigger).toHaveAttribute('aria-expanded')
-				expect(trigger).toHaveAttribute('aria-controls')
+				expect(trigger).toHaveAttribute('aria-expanded', 'false')
+				expect(trigger).not.toHaveAttribute('aria-controls')
 			})
 		})
 

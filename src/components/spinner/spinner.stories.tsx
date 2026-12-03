@@ -1,6 +1,6 @@
 // organize-imports-ignore
 import React from 'react'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 import { Spinner, spinnerColors, spinnerSizes, SpinnerProps } from '.'
 
 const meta: Meta<typeof Spinner> = {

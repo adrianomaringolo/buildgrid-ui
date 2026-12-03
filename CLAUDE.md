@@ -82,7 +82,7 @@ export { Foo }
 ```tsx
 // organize-imports-ignore
 import React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Foo } from './foo'
 
 const meta: Meta<typeof Foo> = { component: Foo }

@@ -1,6 +1,6 @@
 // organize-imports-ignore
 import React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Badge, BadgeProps, badgeVariants } from './badge'
 
@@ -16,7 +16,7 @@ const Template = (args: BadgeProps) => {
 	return (
 		<div className="flex gap-2">
 			{Object.values(variants).map((variant) => (
-				<Badge {...args} variant={variant as BadgeProps['variant']}>
+				<Badge key={variant} {...args} variant={variant as BadgeProps['variant']}>
 					{variant}
 				</Badge>
 			))}

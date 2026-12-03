@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Send } from 'lucide-react'
 import React from 'react'
 import { Button } from '../../components'

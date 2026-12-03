@@ -1,6 +1,6 @@
 // organize-imports-ignore
 import React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { BarChart3, Bell, CreditCard, FileText, Home, Lock, Settings, User } from 'lucide-react'
 import { Badge } from '@/components/badge'
 import { Button } from '@/components/button'
@@ -386,7 +386,7 @@ export const Outline: Story = {
 				<TabsContent value="stories">
 					<div className="rounded-b-lg border border-t-0 bg-muted/30 p-4 font-mono text-xs text-muted-foreground leading-relaxed">
 						<div>
-							<span className="text-slate-400">// organize-imports-ignore</span>
+							<span className="text-slate-400">{'// organize-imports-ignore'}</span>
 						</div>
 						<div>
 							<span className="text-blue-500">import</span> React{' '}
@@ -602,7 +602,7 @@ export const DarkMode: Story = {
 					</TabsContent>
 					<TabsContent value="stories">
 						<div className="rounded-b-lg border border-t-0 bg-muted/30 p-4 font-mono text-xs text-muted-foreground">
-							// organize-imports-ignore
+							{'// organize-imports-ignore'}
 						</div>
 					</TabsContent>
 				</Tabs>

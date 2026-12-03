@@ -1,6 +1,6 @@
 // organize-imports-ignore
 import React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { HelpCarousel } from './help-carousel'
 import { BadgeHelp, HelpCircle, Phone, User } from 'lucide-react'
 import { Button } from '../../components/button'

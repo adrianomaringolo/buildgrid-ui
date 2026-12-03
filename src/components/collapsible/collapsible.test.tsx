@@ -132,7 +132,9 @@ describe('Collapsible', () => {
 
 			const trigger = screen.getByRole('button', { name: 'Toggle' })
 			expect(trigger).toHaveAttribute('aria-expanded', 'false')
-			expect(trigger).toHaveAttribute('aria-controls')
+			// Radix only emits aria-controls while open, since the content is
+			// unmounted when collapsed and aria-controls must reference a live node.
+			expect(trigger).not.toHaveAttribute('aria-controls')
 		})
 
 		it('renders as button element', () => {
@@ -470,7 +472,9 @@ describe('Collapsible', () => {
 
 			const trigger = screen.getByRole('button', { name: 'Toggle' })
 			expect(trigger).toHaveAttribute('aria-expanded', 'false')
-			expect(trigger).toHaveAttribute('aria-controls')
+			// Radix only emits aria-controls while open, since the content is
+			// unmounted when collapsed and aria-controls must reference a live node.
+			expect(trigger).not.toHaveAttribute('aria-controls')
 		})
 
 		it('updates aria-expanded when toggled', async () => {

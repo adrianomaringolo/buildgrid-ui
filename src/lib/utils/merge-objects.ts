@@ -13,7 +13,7 @@ export function mergeObjects<T extends AnyObject, U extends AnyObject>(
 	const result: AnyObject = { ...obj2 } // Start with obj2 to allow obj1 to override it.
 
 	for (const key in obj1) {
-		if (obj1.hasOwnProperty(key)) {
+		if (Object.prototype.hasOwnProperty.call(obj1, key)) {
 			if (
 				typeof obj1[key] === 'object' &&
 				obj1[key] !== null &&

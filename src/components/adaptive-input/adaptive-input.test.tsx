@@ -111,7 +111,7 @@ describe('AdaptiveInput', () => {
 			render(<AdaptiveInput leftIcon={<Search />} placeholder="Search" />)
 
 			const input = screen.getByPlaceholderText('Search')
-			expect(input).toHaveStyle({ paddingLeft: '2rem' })
+			expect(input).toHaveStyle({ paddingLeft: '32px' })
 		})
 	})
 

@@ -416,7 +416,7 @@ function DataTableInner<T extends Record<string, any>>(
 		<div className={`space-y-4 ${className}`}>
 			{/* Table Controls */}
 			<div className="flex flex-wrap items-center gap-4">
-				{!Boolean(tools?.search?.hide) ? (
+				{!tools?.search?.hide ? (
 					<SearchInput
 						placeholder={resolvedLabels.searchPlaceholder}
 						value={searchTerm}
@@ -434,7 +434,7 @@ function DataTableInner<T extends Record<string, any>>(
 					/>
 				))}
 
-				{!Boolean(tools?.columnSelector?.hide) ? (
+				{!tools?.columnSelector?.hide ? (
 					<ColumnVisibilityDropdown
 						columns={columns}
 						onToggleVisibility={toggleColumnVisibility}
@@ -445,14 +445,14 @@ function DataTableInner<T extends Record<string, any>>(
 					/>
 				) : null}
 
-				{!Boolean(tools?.export?.hide) ? (
+				{!tools?.export?.hide ? (
 					<Button variant="outline" onClick={handleExport}>
 						<FileDown className="h-4 w-4 mr-2" />
 						{resolvedLabels.exportButton}
 					</Button>
 				) : null}
 
-				{!Boolean(tools?.clearFilters?.hide) && hasActiveFilters && (
+				{!tools?.clearFilters?.hide && hasActiveFilters && (
 					<Button variant="outline" onClick={clearAllFilters}>
 						<X className="h-4 w-4 mr-2" />
 						{resolvedLabels.clearAllButton}
@@ -488,7 +488,7 @@ function DataTableInner<T extends Record<string, any>>(
 				<Table>
 					<TableHeader>
 						<DataTableHeader
-							allowSelectAllRows={!Boolean(tools?.rowSelector?.hide)}
+							allowSelectAllRows={!tools?.rowSelector?.hide}
 							columns={columns}
 							sortState={sortState}
 							allRowsSelected={allRowsSelected}
@@ -517,7 +517,7 @@ function DataTableInner<T extends Record<string, any>>(
 										key={rowId}
 										row={row}
 										index={index}
-										allowSelection={!Boolean(tools?.rowSelector?.hide)}
+										allowSelection={!tools?.rowSelector?.hide}
 										columns={columns}
 										isSelected={selectedRows.has(rowId)}
 										rowId={rowId}

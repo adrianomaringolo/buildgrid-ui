@@ -29,13 +29,15 @@ const applyMask = (value: string, mask: string): string => {
 
 const AdaptiveInput = React.forwardRef<HTMLInputElement, AdaptiveInputProps>(
 	({ className, leftIcon, rightIcon, mask, onChange, ...props }, ref) => {
-		const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-			const input = e.target
+		const handleInputChange: React.InputEventHandler<HTMLInputElement> = (e) => {
+			const input = e.currentTarget
 			if (mask) {
 				const maskedValue = applyMask(input.value, mask)
 				input.value = maskedValue
 			}
-			onChange?.(e) // Call the original onChange if provided
+			// React 19 types onInput's target as a bare EventTarget, but the
+			// dispatching node is always this input, so the shapes match at runtime.
+			onChange?.(e as unknown as React.ChangeEvent<HTMLInputElement>)
 		}
 
 		return (
@@ -48,7 +50,7 @@ const AdaptiveInput = React.forwardRef<HTMLInputElement, AdaptiveInputProps>(
 				<Input
 					className={cn(leftIcon && 'pl-8', rightIcon && 'pr-8', className)}
 					ref={ref}
-					onInput={handleInputChange} // Attach the input handler
+					onInput={handleInputChange}
 					style={leftIcon ? { paddingLeft: '2rem' } : {}}
 					{...props}
 				/>

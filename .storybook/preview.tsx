@@ -1,20 +1,29 @@
-import type { Preview, Decorator } from '@storybook/react'
+import type { Preview, Decorator } from '@storybook/react-vite'
 import React, { useEffect } from 'react'
 import '../src/styles/tailwind.css'
 
-const withTheme: Decorator = (Story, context) => {
-	const theme = context.globals.theme ?? 'light'
-
+// A real component, so the effect sits inside a component body
+const ThemeWrapper = ({
+	theme,
+	children,
+}: {
+	theme: string
+	children: React.ReactNode
+}) => {
 	useEffect(() => {
 		document.documentElement.classList.toggle('dark', theme === 'dark')
 	}, [theme])
 
 	return (
-		<div className="bg-background text-foreground min-h-screen">
-			<Story />
-		</div>
+		<div className="bg-background text-foreground min-h-screen">{children}</div>
 	)
 }
+
+const withTheme: Decorator = (Story, context) => (
+	<ThemeWrapper theme={context.globals.theme ?? 'light'}>
+		<Story />
+	</ThemeWrapper>
+)
 
 const preview: Preview = {
 	globalTypes: {

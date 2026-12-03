@@ -94,7 +94,8 @@ describe('Progress', () => {
 
 			const progressBar = screen.getByRole('progressbar')
 			const indicator = progressBar.querySelector('[style*="translateX"]')
-			expect(indicator).toHaveStyle('transform: translateX(-110%)')
+			// clamped to 0
+			expect(indicator).toHaveStyle('transform: translateX(-100%)')
 		})
 
 		it('handles values over 100', () => {
@@ -102,7 +103,8 @@ describe('Progress', () => {
 
 			const progressBar = screen.getByRole('progressbar')
 			const indicator = progressBar.querySelector('[style*="translateX"]')
-			expect(indicator).toHaveStyle('transform: translateX(--50%)')
+			// clamped to 100
+			expect(indicator).toHaveStyle('transform: translateX(-0%)')
 		})
 
 		it('handles decimal values', () => {
@@ -322,7 +324,8 @@ describe('Progress', () => {
 
 			const progressBar = screen.getByRole('progressbar')
 			const indicator = progressBar.querySelector('[style*="translateX"]')
-			expect(indicator).toHaveStyle('transform: translateX(--999899%)')
+			// clamped to 100
+			expect(indicator).toHaveStyle('transform: translateX(-0%)')
 		})
 
 		it('handles extremely small negative values', () => {
@@ -330,7 +333,8 @@ describe('Progress', () => {
 
 			const progressBar = screen.getByRole('progressbar')
 			const indicator = progressBar.querySelector('[style*="translateX"]')
-			expect(indicator).toHaveStyle('transform: translateX(-1000099%)')
+			// clamped to 0
+			expect(indicator).toHaveStyle('transform: translateX(-100%)')
 		})
 
 		it('handles NaN value', () => {
@@ -346,7 +350,8 @@ describe('Progress', () => {
 
 			const progressBar = screen.getByRole('progressbar')
 			const indicator = progressBar.querySelector('[style*="translateX"]')
-			expect(indicator).toHaveStyle('transform: translateX(--Infinity%)')
+			// clamped to 100
+			expect(indicator).toHaveStyle('transform: translateX(-0%)')
 		})
 
 		it('handles string value coercion', () => {

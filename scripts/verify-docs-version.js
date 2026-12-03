@@ -18,15 +18,9 @@ const websitePackageFile = path.join(websiteDir, 'package.json')
 
 function verifyVersionSync() {
 	try {
-		// Update library statistics first
-		console.log('📊 Updating library statistics...')
-		updateStats()
-		console.log('')
-
-		// Update blog posts data
-		console.log('📝 Updating blog posts data...')
-		updateBlogPosts()
-		console.log('')
+		// Verification must stay read-only: it runs on pre-push, and regenerating
+		// the stats/blog data here left the working tree dirty on every check.
+		// Use `sync` (or `update-data`) when the generated files should change.
 
 		// Read main package.json
 		if (!fs.existsSync(mainPackageFile)) {

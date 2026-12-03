@@ -1,6 +1,6 @@
 // organize-imports-ignore
 import React, { useRef } from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Autocomplete, Option } from './autocomplete'
 import { Button } from '../button'

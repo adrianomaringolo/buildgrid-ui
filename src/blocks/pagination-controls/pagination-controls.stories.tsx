@@ -1,5 +1,5 @@
 // organize-imports-ignore
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PaginationControls } from './pagination-controls'
 import React from 'react'
 

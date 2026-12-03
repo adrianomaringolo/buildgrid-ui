@@ -180,7 +180,9 @@ export function DialogProvider({ children }: { children: React.ReactNode }) {
 					)}
 					showCloseButton={dialogState.options?.showCloseButton ?? true}
 					onInteractOutside={(e) => {
-						dialogState.options?.blockOutsideClick && e.preventDefault()
+						if (dialogState.options?.blockOutsideClick) {
+							e.preventDefault()
+						}
 					}}
 				>
 					{dialogState.options && (
