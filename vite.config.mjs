@@ -49,11 +49,15 @@ export default defineConfig({
 			fileName: (format) => `buildgrid-ui.${format}.js`,
 		},
 		rollupOptions: {
-			external: ['react', 'react-dom'],
+			// Subpaths too (react/jsx-runtime, react-dom/client): bundling them pulls
+			// in CommonJS code that calls require("react") and breaks ESM consumers
+			external: [/^react(-dom)?($|\/)/],
 			output: {
 				globals: {
 					react: 'React',
 					'react-dom': 'ReactDOM',
+					'react-dom/client': 'ReactDOM',
+					'react/jsx-runtime': 'ReactJSXRuntime',
 				},
 				assetFileNames: (assetInfo) => {
 					if (assetInfo.name === 'index.css') {
