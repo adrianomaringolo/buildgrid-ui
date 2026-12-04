@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/adrianomaringolo/buildgrid-ui/compare/v2.0.0...v2.0.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **build:** keep react subpath imports external ([145746c](https://github.com/adrianomaringolo/buildgrid-ui/commit/145746c093f1b940bda5d201242df8aac666c76c))
+
 # [2.0.0](https://github.com/adrianomaringolo/buildgrid-ui/compare/v1.22.23...v2.0.0) (2026-12-03)
 
 
